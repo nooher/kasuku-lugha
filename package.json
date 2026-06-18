@@ -1,7 +1,7 @@
 {
   "name": "@laetoli/lugha",
-  "version": "1.0.0",
-  "description": "Sovereign Swahili language primitives — pronunciation (IPA / syllables / transliteration), verb morphology (conjugation), and phoneme-aware read-aloud scoring. Zero dependencies, offline, deterministic. By Laetoli (T) Limited.",
+  "version": "1.1.0",
+  "description": "Sovereign Swahili language toolkit — pronunciation (IPA/syllables/transliteration), verb morphology, read-aloud scoring, manuscript editor/auditor, poetry (arudhi) analysis, and a bilingual Swahili⇄English dictionary (WOLD, CC-BY). Zero runtime deps, offline, deterministic. By Laetoli (T) Limited.",
   "license": "UNLICENSED",
   "type": "module",
   "main": "./dist/index.js",

@@ -41,4 +41,12 @@ describe('@laetoli/lugha', () => {
     const near = scoreReading('samahani', 'samani');
     expect(['good', 'close']).toContain(near.words[0].status);
   });
+
+  it('audit, analyzePoem and define are exposed on the facade', () => {
+    const a = Lugha.audit('It was very very really good. He felt sad.');
+    expect(a.score).toBeGreaterThan(0);
+    const p = Lugha.analyzePoem('wote\nsote');
+    expect(p.lines).toHaveLength(2);
+    expect(Lugha.define('maji').direction).toBe('sw-en');
+  });
 });

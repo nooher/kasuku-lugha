@@ -7,6 +7,9 @@ product can embed Tanzania's language layer instead of a foreign cloud LLM.
 - **Pronunciation** — `phonemize` (syllables, IPA, ASCII respelling) + `transliterate`
 - **Morphology** — `conjugate` / `paradigm` (verb across persons & tenses) + noun classes
 - **Read-aloud scoring** — `scoreReading` (phoneme-aware, per word: good / close / miss)
+- **Editorial** — `audit` (clarity, style, repetition, show-don't-tell, Kiswahili register, 0–100 score)
+- **Poetry** — `analyzePoem` (arudhi: mizani + vina/rhyme scheme)
+- **Dictionary (Kamusi)** — `define` / `toSwahili` / `toEnglish` (1,414 meanings, WOLD CC-BY)
 
 No model, no network, no API keys. Standard Swahili is ~95% phonetically regular
 and agglutinatively regular, so these are encoded as rules.

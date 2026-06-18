@@ -74,7 +74,84 @@ interface ReadingScore {
  */
 declare function scoreReading(target: string, heard: string): ReadingScore;
 
-declare const LUGHA_VERSION = "1.0.0";
+type FindingKind = 'uwazi' | 'mtindo' | 'urudiaji' | 'kiswahili' | 'maonyesho' | 'mazungumzo';
+type Severity = 'high' | 'medium' | 'low';
+interface Finding {
+    kind: FindingKind;
+    severity: Severity;
+    message: {
+        sw: string;
+        en: string;
+    };
+    examples?: string[];
+    count?: number;
+}
+interface EditStats {
+    words: number;
+    sentences: number;
+    paragraphs: number;
+    avgSentenceLen: number;
+    longSentences: number;
+    readingMinutes: number;
+    dialogueRatio: number;
+}
+interface EditReport {
+    stats: EditStats;
+    findings: Finding[];
+    score: number;
+    summary: {
+        sw: string;
+        en: string;
+    };
+}
+/** Audit a manuscript and return an actionable editorial report. */
+declare function auditManuscript(text: string): EditReport;
+
+interface LineScan {
+    line: string;
+    mizani: number;
+    rhyme: string;
+    rhymeLabel: string;
+    onMeter: boolean;
+}
+interface PoemReport {
+    lines: LineScan[];
+    dominantMizani: number;
+    meterConsistent: boolean;
+    rhymeScheme: string;
+    summary: {
+        sw: string;
+        en: string;
+    };
+}
+/** Analyze a poem's meter (mizani) and rhyme (vina). */
+declare function analyzePoem(text: string): PoemReport;
+
+declare const WOLD_ATTRIBUTION = "WOLD (Haspelmath & Tadmor 2009), Kiswahili: Thilo Schadeberg \u2014 CC-BY";
+
+interface DictSense {
+    en: string;
+    sw: string[];
+    field: string;
+    cat: string;
+}
+
+/** English word/meaning → Swahili. Exact normalized match, then word-contains. */
+declare function toSwahili(word: string): DictSense[];
+/** Swahili word → English meaning(s). */
+declare function toEnglish(word: string): DictSense[];
+type DictResult = {
+    direction: 'sw-en' | 'en-sw' | 'none';
+    query: string;
+    senses: DictSense[];
+};
+/** Auto-detect direction: prefer a Swahili headword hit, else English→Swahili. */
+declare function defineWord(word: string): DictResult;
+/** All Swahili words in a semantic field (thematic vocabulary for Jifunze). */
+declare function byField(field: string, limit?: number): DictSense[];
+declare const dictSize: () => number;
+
+declare const LUGHA_VERSION = "1.1.0";
 /** One convenience facade over the primitives (parity with window.KasukuLugha). */
 declare const Lugha: {
     version: string;
@@ -86,6 +163,12 @@ declare const Lugha: {
     conjugate: (verb: string, tense?: Tense, negative?: boolean) => ConjRow[];
     /** Score a read-aloud attempt against a target, per word (phoneme-aware). */
     scoreReading: (target: string, heard: string) => ReadingScore;
+    /** Editorial audit/review of a manuscript — clarity, style, register, score. */
+    audit: (text: string) => EditReport;
+    /** Analyze a Swahili poem's meter (mizani) and rhyme (vina). */
+    analyzePoem: (text: string) => PoemReport;
+    /** Bilingual dictionary (Kamusi): define a word in either direction. */
+    define: (word: string) => DictResult;
 };
 
-export { type ConjOpts, type ConjRow, type ExceptionEntry, LUGHA_VERSION, Lugha, NOUN_CLASSES, type NounClass, PRONUNCIATION_EXCEPTIONS, type Person, type Pronunciation, type ReadingScore, type Tense, type WordScore, type WordStatus, conjugate, Lugha as default, paradigm, personLabel, phonemize, scoreReading, tenseLabel, ttsText };
+export { type ConjOpts, type ConjRow, type DictResult, type DictSense, type EditReport, type EditStats, type ExceptionEntry, type Finding, type FindingKind, LUGHA_VERSION, type LineScan, Lugha, NOUN_CLASSES, type NounClass, PRONUNCIATION_EXCEPTIONS, type Person, type PoemReport, type Pronunciation, type ReadingScore, type Tense, WOLD_ATTRIBUTION, type WordScore, type WordStatus, analyzePoem, auditManuscript, byField, conjugate, Lugha as default, defineWord, dictSize, paradigm, personLabel, phonemize, scoreReading, tenseLabel, toEnglish, toSwahili, ttsText };
