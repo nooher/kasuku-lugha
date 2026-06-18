@@ -1,0 +1,27 @@
+{
+  "name": "@laetoli/lugha",
+  "version": "1.0.0",
+  "description": "Sovereign Swahili language primitives — pronunciation (IPA / syllables / transliteration), verb morphology (conjugation), and phoneme-aware read-aloud scoring. Zero dependencies, offline, deterministic. By Laetoli (T) Limited.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "examples", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["swahili", "kiswahili", "nlp", "phonemizer", "ipa", "pronunciation", "morphology", "conjugation", "tanzania", "laetoli", "kasuku"],
+  "author": "Laetoli (T) Limited",
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.2",
+    "vitest": "^2.1.9"
+  }
+}
