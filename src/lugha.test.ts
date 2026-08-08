@@ -23,6 +23,13 @@ describe('@laetoli/lugha', () => {
     expect(Lugha.transliterate('habari')).toContain('ha');
   });
 
+  it('transliterate is bilingual-aware — respells Swahili, keeps English verbatim', () => {
+    const out = Lugha.transliterate('Habari John, karibu');
+    expect(out).toContain('John');        // English name untouched
+    expect(out).not.toContain('karibu');  // Swahili word respelled
+    expect(out.toLowerCase()).toMatch(/kah?reeboo|kareeboo/);
+  });
+
   it('conjugate produces a 6-person paradigm', () => {
     const rows = paradigm('soma', 'present');
     expect(rows).toHaveLength(6);

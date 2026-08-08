@@ -183,8 +183,18 @@ function phonemize(input) {
 function stripPunct(w) {
   return w.replace(/^[^a-z']+|[^a-z']+$/g, "");
 }
+var EN_LETTERS = /[qx]/;
+var EN_CLUSTERS = /(sch|tch|ght|ck|ph|wr|[bcdfgjklmnpqstvwxz]{3,})/;
+function looksSwahiliWord(w) {
+  const s = w.toLowerCase().replace(/[^a-z']/g, "");
+  if (!s) return false;
+  if (EN_LETTERS.test(s)) return false;
+  if (/c(?!h)|c$/.test(s)) return false;
+  if (EN_CLUSTERS.test(s)) return false;
+  return /[aeiou]$/.test(s);
+}
 function ttsText(input) {
-  return phonemize(input).respell.replace(/-/g, "").replace(/\s+/g, " ").toLowerCase().trim();
+  return input.replace(/[A-Za-z][A-Za-z']*/g, (w) => looksSwahiliWord(w) ? phonemize(w).respell.replace(/-/g, "").toLowerCase() : w).replace(/[ \t]+/g, " ").trim();
 }
 
 // src/morph.ts

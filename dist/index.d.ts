@@ -10,7 +10,9 @@ interface Pronunciation {
 declare function phonemize(input: string): Pronunciation;
 /** SMOOTH spoken form for a fallback TTS voice — no syllable hyphens, no stress
  *  capitals (both make synthetic voices choppy / shout). One space between words.
- *  Used ONLY when the device has no real Swahili voice. */
+ *  Bilingual-aware: Swahili words are respelled so a generic voice lands the
+ *  vowels, while English names/loanwords are kept verbatim so the same voice
+ *  pronounces them natively too. Used when the device has no real Swahili voice. */
 declare function ttsText(input: string): string;
 
 interface ExceptionEntry {
