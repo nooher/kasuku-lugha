@@ -159,9 +159,30 @@ function stripPunct(w: string): string {
   return w.replace(/^[^a-z']+|[^a-z']+$/g, '');
 }
 
+// Standard Swahili is open-syllable and vowel-final, and a few letters/clusters
+// never occur — enough of a signal to tell, per word, whether respelling it helps
+// (a Swahili word) or hurts (an English name/loanword the generic voice already
+// says correctly).
+const EN_LETTERS = /[qx]/;
+const EN_CLUSTERS = /(sch|tch|ght|ck|ph|wr|[bcdfgjklmnpqstvwxz]{3,})/;
+function looksSwahiliWord(w: string): boolean {
+  const s = w.toLowerCase().replace(/[^a-z']/g, '');
+  if (!s) return false;
+  if (EN_LETTERS.test(s)) return false;
+  if (/c(?!h)|c$/.test(s)) return false;   // 'c' only ever appears in 'ch'
+  if (EN_CLUSTERS.test(s)) return false;
+  return /[aeiou]$/.test(s);               // Swahili words end in a vowel
+}
+
 /** SMOOTH spoken form for a fallback TTS voice — no syllable hyphens, no stress
  *  capitals (both make synthetic voices choppy / shout). One space between words.
- *  Used ONLY when the device has no real Swahili voice. */
+ *  Bilingual-aware: Swahili words are respelled so a generic voice lands the
+ *  vowels, while English names/loanwords are kept verbatim so the same voice
+ *  pronounces them natively too. Used when the device has no real Swahili voice. */
 export function ttsText(input: string): string {
-  return phonemize(input).respell.replace(/-/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+  return input
+    .replace(/[A-Za-z][A-Za-z']*/g, (w) =>
+      looksSwahiliWord(w) ? phonemize(w).respell.replace(/-/g, '').toLowerCase() : w)
+    .replace(/[ \t]+/g, ' ')
+    .trim();
 }
